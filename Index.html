@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crema | Classic Coffee House</title>
+    <!-- استيراد خطوط كلاسيكية وأنيقة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات التصميم الأساسية (أبيض وأسود) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            letter-spacing: 1px;
+        }
+
+        /* الهيدر والقائمة */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 10%;
+            border-bottom: 1px solid #000000;
+            position: sticky;
+            top: 0;
+            background-color: #ffffff;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            text-transform: lowercase;
+            letter-spacing: 3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 35px;
+        }
+
+        nav ul li a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: opacity 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.6;
+        }
+
+        /* القسم الرئيسي (Hero Section) */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #000000;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 500px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 1px solid #000000;
+            color: #000000;
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* قسم المنيو (Menu) */
+        .section {
+            padding: 100px 10%;
+            border-bottom: 1px solid #000000;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 400;
+            letter-spacing: 3px;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px 100px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 25px;
+        }
+
+        .item-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .item-info p {
+            font-size: 0.8rem;
+            font-weight: 300;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            font-weight: 400;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* قسم من نحن (About) */
+        .about-text {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* قسم التواصل والأوقات (Contact & Hours) */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-box h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .contact-box p {
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        /* الفوتر (Footer) */
+        footer {
+            padding: 40px 10%;
+            text-align: center;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        /* التوافق مع الشاشات الصغيرة (الجوال) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 20px;
+            }
+            nav ul {
+                margin-top: 20px;
+            }
+            nav ul li {
+                margin: 0 15px;
+            }
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .menu-container, .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo">crema.</div>
+        <nav>
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#contact">Visit</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero">
+        <h1>crema</h1>
+        <p>Simplicity in every cup. Crafted with patience and classic elegance.</p>
+        <a href="#menu" class="btn">View Menu</a>
+    </section>
+
+    <!-- قسم المنيو -->
+    <section class="section" id="menu">
+        <h2 class="section-title">The Menu</h2>
+        <div class="menu-container">
+            <!-- قهوة سوداء -->
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Espresso</h3>
+                    <p>Rich, bold, and pure concentrated coffee.</p>
+                </div>
+                <div class="item-price">$3.5</div>
+            </div>
+            <!-- أمريكانو -->
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Americano</h3>
+                    <p>Espresso shots topped with hot water.</p>
+                </div>
+                <div class="item-price">$4.0</div>
+            </div>
+            <!-- لاتيه -->
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Café Latte</h3>
+                    <p>Espresso with steamed milk and a light layer of foam.</p>
+                </div>
+                <div class="item-price">$4.5</div>
+            </div>
+            <!-- كابتشينو -->
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Cappuccino</h3>
+                    <p>Equal parts of espresso, steamed milk, and milk foam.</p>
+                </div>
+                <div class="item-price">$4.5</div>
+            </div>
+            <!-- فلات وايت -->
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Flat White</h3>
+                    <p>Double shot of espresso with velvety microfoam.</p>
+                </div>
+                <div class="item-price">$4.8</div>
+            </div>
+            <!-- مخبوزات -->
+            <div class="menu-item">
+                <div class="item-info">
+                    <h3>Classic Croissant</h3>
+                    <p>Flaky, buttery, and baked fresh every morning.</p>
+                </div>
+                <div class="item-price">$4.0</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم قصة المقهى -->
+    <section class="section" id="about">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-text">
+            "At Crema, we believe that the finest coffee comes from stripping away the noise. No distractions, no compromise. Just carefully sourced beans, precise roasting, and a quiet space designed for those who appreciate the true ritual of coffee."
+        </div>
+    </section>
+
+    <!-- قسم التواصل والأوقات -->
+    <section class="section" id="contact">
+        <h2 class="section-title">Join Us</h2>
+        <div class="contact-container">
+            <div class="contact-box">
+                <h4>Hours</h4>
+                <p>Mon - Fri : 7:00 AM - 8:00 PM</p>
+                <p>Sat - Sun : 8:00 AM - 10:00 PM</p>
+            </div>
+            <div class="contact-box">
+                <h4>Location</h4>
+                <p>124 Classic Minimalist Avenue</p>
+                <p>Downtown District</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>&copy; 2026 Crema Coffee House. All minimalist rights reserved.</p>
+    </footer>
+
+</body>
+</html>
